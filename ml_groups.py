@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #Study hours per week for eight students. No labels are given.
 # Study hours of eight students
 hours = [1, 2, 2, 3, 9, 10, 11, 12]
@@ -15,4 +16,23 @@ for round_number in range(1, 5):
 
     centres = [round(sum(group) / len(group), 1) for group in groups]
 
+=======
+#Study hours per week for eight students. No labels are given.
+# Study hours of eight students
+hours = [1, 2, 2, 3, 9, 10, 11, 12]
+
+centres = [hours[0], hours[1]]
+
+for round_number in range(1, 5):
+    groups = [[], []]
+
+    for value in hours:
+        first = abs(value - centres[0])
+        second = abs(value - centres[1])
+
+        groups[0 if first <= second else 1].append(value)
+
+    centres = [round(sum(group) / len(group), 1) for group in groups]
+
+>>>>>>> f57ef851fb9eb035585e07bfe70cabb7db1062be
     print("Round", round_number, groups, "centres:", centres)
